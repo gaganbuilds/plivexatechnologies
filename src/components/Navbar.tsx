@@ -163,35 +163,18 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full bg-white border-b border-[#E5E5E5]"
     >
       <Container className="h-[72px] lg:h-[80px] flex items-center justify-between gap-4">
-        {/* Left: Plivexa Logo & Company Name */}
+        {/* Left: Plivexa Technologies Official Logo */}
         <a
-          href="#top"
+          href="/#top"
           aria-label="Plivexa Technologies Home"
           onClick={handleLinkClick}
-          className="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px] py-1"
+          className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px] py-1"
         >
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 28 28"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path
-              d="M6 22C6 16.5 10.5 12 16 12H22V8C22 5.79086 20.2091 4 18 4H10C6.68629 4 4 6.68629 4 10V22C4 23.1046 4.89543 24 6 24C6 24 6 23.1046 6 22Z"
-              stroke="#E32636"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="17.5" cy="18.5" r="4.5" stroke="#E32636" strokeWidth="2.2" />
-          </svg>
-          <span className="text-[19px] sm:text-[20px] tracking-[-0.02em] text-[#171717] leading-none whitespace-nowrap">
-            <span className="font-bold">Plivexa</span>{' '}
-            <span className="font-medium text-[#171717]/90">Technologies</span>
-          </span>
+          <img
+            src="/assets/plivexa-logo.png"
+            alt="Plivexa Technologies"
+            className="h-[34px] sm:h-[38px] lg:h-[42px] w-auto object-contain"
+          />
         </a>
 
         {/* Center: Desktop Navigation Links */}

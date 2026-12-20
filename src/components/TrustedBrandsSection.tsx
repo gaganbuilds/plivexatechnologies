@@ -21,33 +21,25 @@ export function TrustedBrandsSection() {
           Trusted By Prominent Brands
         </motion.h2>
 
-        {/* Continuous 6x2 (desktop) / 3x4 (tablet) / 2x6 (mobile) Logo Grid */}
+        {/* Responsive Bordered Logo Grid (2 cols mobile, 3 tablet, 4 lg, 6 xl) */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, delay: 0.08, ease: 'easeOut' }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-l border-[#E2E2E2]"
+          className="flex flex-wrap justify-center pl-px pt-px"
         >
           {TRUSTED_BRAND_LOGOS.map((brand) => (
             <div
               key={brand.id}
-              className="group bg-white border-r border-b border-[#E2E2E2] h-[120px] sm:h-[132px] lg:h-[140px] p-5 sm:p-6 flex items-center justify-center"
+              className="group w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/6 -ml-px -mt-px bg-white border border-[#E2E2E2] h-[120px] sm:h-[132px] lg:h-[140px] p-5 sm:p-6 flex items-center justify-center"
             >
-              {brand.logoSrc ? (
-                <img
-                  src={brand.logoSrc}
-                  alt={brand.alt}
-                  loading="lazy"
-                  className={`w-auto h-auto object-contain grayscale contrast-125 opacity-80 group-hover:opacity-100 transition-opacity duration-200 ${
-                    brand.sizeClass ?? 'max-h-[52px] max-w-[140px]'
-                  }`}
-                />
-              ) : (
-                <span className="text-center text-[15px] sm:text-[16px] lg:text-[17px] font-semibold tracking-[-0.015em] text-[#171717]/80 group-hover:text-[#171717] transition-colors duration-200 leading-tight select-none">
-                  {brand.name}
-                </span>
-              )}
+              <img
+                src={brand.logoSrc}
+                alt={brand.alt}
+                loading="lazy"
+                className={`w-auto h-auto object-contain grayscale opacity-80 md:opacity-75 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300 ease-out ${brand.sizeClass}`}
+              />
             </div>
           ))}
         </motion.div>

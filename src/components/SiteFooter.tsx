@@ -20,40 +20,15 @@ export function SiteFooter() {
           <div className="lg:col-span-4 lg:pr-8 pb-8 lg:pb-0 border-b md:border-b-0 lg:border-r border-[#E5E5E5] flex flex-col justify-between">
             <div>
               <a
-                href="#top"
+                href="/#top"
                 aria-label="Plivexa Technologies Home"
-                className="inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px]"
+                className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px]"
               >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                  className="shrink-0"
-                >
-                  <path
-                    d="M6 22C6 16.5 10.5 12 16 12H22V8C22 5.79086 20.2091 4 18 4H10C6.68629 4 4 6.68629 4 10V22C4 23.1046 4.89543 24 6 24C6 24 6 23.1046 6 22Z"
-                    stroke="#E32636"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <circle
-                    cx="17.5"
-                    cy="18.5"
-                    r="4.5"
-                    stroke="#E32636"
-                    strokeWidth="2.2"
-                  />
-                </svg>
-                <span className="text-[19px] tracking-[-0.02em] text-[#171717] leading-none">
-                  <span className="font-bold">Plivexa</span>{' '}
-                  <span className="font-medium text-[#171717]/90">
-                    Technologies
-                  </span>
-                </span>
+                <img
+                  src="/assets/plivexa-logo.png"
+                  alt="Plivexa Technologies"
+                  className="h-[36px] sm:h-[42px] w-auto object-contain"
+                />
               </a>
 
               <p className="mt-4 text-[14px] font-medium text-[#171717]">

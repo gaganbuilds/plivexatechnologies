@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { PORTFOLIO_PROJECTS } from '../data/portfolioProjects';
+import { navigateTo } from '../utils/navigation';
 import { Container } from './ui/Container';
 
 export function FeaturedProjectsSection() {
@@ -169,46 +170,46 @@ export function FeaturedProjectsSection() {
             isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
           }`}
         >
-          {PORTFOLIO_PROJECTS.map((project, index) => (
-            <motion.a
-              key={project.id}
-              href={project.href}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.48,
-                delay: index * 0.06,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              draggable={false}
-              className="group relative snap-start shrink-0 w-[78vw] sm:w-[300px] lg:w-[340px] xl:w-[360px] h-[360px] sm:h-[380px] lg:h-[400px] rounded-[20px] overflow-hidden flex flex-col justify-between p-4 sm:p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] focus-visible:ring-offset-2"
-            >
-              {/* Full-Bleed Background Image */}
-              <img
-                src={project.image}
-                alt={project.imageAlt}
-                loading="lazy"
-                draggable={false}
-                className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-              />
+          {PORTFOLIO_PROJECTS.map((project, index) => {
+            const caseStudyPath = `/portfolio/${project.slug}`;
 
-              {/* Dark Overlay for Readability */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/65 group-hover:from-black/50 group-hover:to-black/70 transition-colors duration-300"
-              />
+            return (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.48,
+                  delay: index * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative snap-start shrink-0 w-[78vw] sm:w-[300px] lg:w-[340px] xl:w-[360px] h-[400px] sm:h-[420px] lg:h-[440px] rounded-[20px] overflow-hidden flex flex-col justify-between p-4 sm:p-5"
+              >
+                {/* Full-Bleed Background Image */}
+                <img
+                  src={project.featuredImage}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  draggable={false}
+                  className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
 
-              {/* Top-Left Category Badge */}
-              <div className="relative z-10">
-                <span className="inline-flex items-center px-3 py-1 rounded-full bg-black/35 border border-white/60 text-white text-[10.5px] font-semibold tracking-[0.08em] uppercase">
-                  {project.category}
-                </span>
-              </div>
+                {/* Dark Overlay for Readability */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/70 group-hover:from-black/50 group-hover:to-black/75 transition-colors duration-300"
+                />
 
-              {/* Bottom Floating Dark Translucent Information Panel */}
-              <div className="relative z-10 bg-[#202124]/85 backdrop-blur-md border border-white/12 group-hover:bg-[#202124]/95 group-hover:border-white/25 rounded-[14px] p-4 sm:p-5 transition-all duration-200">
-                <div className="flex items-start justify-between gap-3">
+                {/* Top-Left Category Badge */}
+                <div className="relative z-10">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-black/35 border border-white/60 text-white text-[10.5px] font-semibold tracking-[0.08em] uppercase">
+                    {project.category}
+                  </span>
+                </div>
+
+                {/* Bottom Floating Dark Translucent Information Panel */}
+                <div className="relative z-10 bg-[#202124]/88 backdrop-blur-md border border-white/12 group-hover:bg-[#202124]/95 group-hover:border-white/25 rounded-[14px] p-4 sm:p-5 transition-all duration-200">
                   <div>
                     <span className="text-[10.5px] font-semibold tracking-[0.08em] uppercase text-white/65">
                       Plivexa Concept
@@ -218,23 +219,42 @@ export function FeaturedProjectsSection() {
                     </h3>
                   </div>
 
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 group-hover:bg-[#E32636] text-white shrink-0 transition-colors duration-200"
-                  >
-                    <ArrowUpRight
-                      className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
-                      strokeWidth={2}
-                    />
-                  </span>
-                </div>
+                  <p className="mt-1.5 text-[13px] leading-[1.5] text-[#CCCCCC]">
+                    {project.shortDescription}
+                  </p>
 
-                <p className="mt-2 text-[13px] leading-[1.5] text-[#CCCCCC]">
-                  {project.description}
-                </p>
-              </div>
-            </motion.a>
-          ))}
+                  {/* Card Actions: READ CASE STUDY + Optional SEE LIVE PROJECT */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    <a
+                      href={caseStudyPath}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+                          return;
+                        }
+                        e.preventDefault();
+                        navigateTo(caseStudyPath);
+                      }}
+                      className="inline-flex items-center justify-center px-3.5 h-[34px] rounded-[6px] bg-[#E32636] hover:bg-[#C8192E] text-white text-[11.5px] font-semibold uppercase tracking-[0.04em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      READ CASE STUDY
+                    </a>
+
+                    {project.liveUrl && project.liveUrl.trim().length > 0 && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-3.5 h-[34px] rounded-[6px] bg-white hover:bg-[#F7F7F7] text-[#171717] text-[11.5px] font-semibold uppercase tracking-[0.04em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636]"
+                      >
+                        <span>SEE LIVE PROJECT</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </Container>
 
