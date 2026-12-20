@@ -1,0 +1,272 @@
+{
+  "custom-ai-development": {
+    "hero": {
+      "local": "/assets/technology-photos/custom-ai-development-hero.webp",
+      "sourceUrl": "https://fastapi.tiangolo.com/img/fastapi-documentary.jpg",
+      "title": "fastapi/fastapi (3666x2050)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/custom-ai-development-overview.webp",
+      "sourceUrl": "https://media.githubusercontent.com/media/microsoft/autogen/refs/heads/main/python/packages/autogen-studio/docs/ags_screen.png",
+      "title": "microsoft/autogen (1674x999)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/custom-ai-development-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/deepset-ai/haystack/main/images/banner.png",
+      "title": "deepset-ai/haystack (3200x800)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/custom-ai-development-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/vanna-ai/vanna/main/img/architecture.png",
+      "title": "vanna-ai/vanna (2400x1260)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/custom-ai-development-uc3.webp",
+      "sourceUrl": "https://assets.openhands.dev/screenshot/automation-preview.png",
+      "title": "All-Hands-AI/OpenHands (3840x2160)"
+    }
+  },
+  "generative-ai-development": {
+    "hero": {
+      "local": "/assets/technology-photos/generative-ai-development-hero.webp",
+      "sourceUrl": "https://github.com/user-attachments/assets/c5ee0412-6fb5-4fb6-ab5b-bafae4209ca6",
+      "title": "BerriAI/litellm (2688x1600)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/generative-ai-development-overview.webp",
+      "sourceUrl": "https://github.com/user-attachments/assets/436fca71-988b-40bb-b5fe-8450c80fdbd0",
+      "title": "BerriAI/litellm (3840x1900)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/generative-ai-development-uc1.webp",
+      "sourceUrl": "https://hub-apac-1.lobeobjects.space/blog/assets/ed6fc1ef1e21e4add545c1e83c32fcb4.webp",
+      "title": "lobehub/lobe-chat (1968x1042)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/generative-ai-development-uc2.webp",
+      "sourceUrl": "https://hub-apac-1.lobeobjects.space/blog/assets/a1c721a3cbe9cb8ec0f515217322b514.webp",
+      "title": "lobehub/lobe-chat (1968x1042)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/generative-ai-development-uc3.webp",
+      "sourceUrl": "https://hub-apac-1.lobeobjects.space/blog/assets/b0c761a9084a5958d4205e5d056fa3ae.webp",
+      "title": "lobehub/lobe-chat (1968x962)"
+    }
+  },
+  "llm-rag-development": {
+    "hero": {
+      "local": "/assets/technology-photos/llm-rag-development-hero.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/weaviate/Verba/main/img/thumbnail.png",
+      "title": "weaviate/Verba (1280x720)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/llm-rag-development-overview.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow-docs/main/images/structure.jpg",
+      "title": "infiniflow/ragflow (2760x1600)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/llm-rag-development-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/QuivrHQ/quivr/main/docs-site/images/diagrams/quivr-pipeline.png",
+      "title": "QuivrHQ/quivr (1600x760)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/llm-rag-development-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/weaviate/Verba/main/img/thumbnail.png",
+      "title": "weaviate/Verba (1280x720)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/llm-rag-development-uc3.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/weaviate/Verba/2.0.0/img/verba_screen.png",
+      "title": "weaviate/Verba (3600x2014)"
+    }
+  },
+  "ai-agents": {
+    "hero": {
+      "local": "/assets/technology-photos/ai-agents-hero.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/langgenius/dify/main/images/GitHub_README_if.png",
+      "title": "langgenius/dify (2700x1424)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/ai-agents-overview.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/langgenius/dify/main/web/public/screenshots/light/Workflow@2x.png",
+      "title": "langgenius/dify (1328x896)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/ai-agents-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/langgenius/dify/main/web/public/screenshots/light/Agent@2x.png",
+      "title": "langgenius/dify (1328x896)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/ai-agents-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/langgenius/dify/main/web/public/screenshots/light/Pipeline@2x.png",
+      "title": "langgenius/dify (1382x912)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/ai-agents-uc3.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/langgenius/dify/main/web/public/screenshots/light/Chatflow@2x.png",
+      "title": "langgenius/dify (1328x896)"
+    }
+  },
+  "ai-chatbot-development": {
+    "hero": {
+      "local": "/assets/technology-photos/ai-chatbot-development-hero.webp",
+      "sourceUrl": "https://user-images.githubusercontent.com/10071388/248040379-8aee1b03-c483-4040-8ee0-741554310e88.png",
+      "title": "botpress/botpress (2375x1663)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/ai-chatbot-development-overview.webp",
+      "sourceUrl": "https://global-uploads.webflow.com/611a19b9853b7414a0f6b3f6/6319c72bbd8af5c8c22efab6_heroImage.webp",
+      "title": "RocketChat/Rocket.Chat (1598x1214)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/ai-chatbot-development-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/chainlit/chainlit/main/images/quick-start.png",
+      "title": "chainlit/chainlit (4000x1528)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/ai-chatbot-development-uc2.webp",
+      "sourceUrl": "https://user-images.githubusercontent.com/4218509/88716918-a0583180-d0d4-11ea-93b3-12437ac51138.gif",
+      "title": "papercups-io/papercups (1600x904)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/ai-chatbot-development-uc3.webp",
+      "sourceUrl": "https://hub-apac-1.lobeobjects.space/blog/assets/b8635a2bf3b600697068d70690a62438.webp",
+      "title": "lobehub/lobe-chat (1968x922)"
+    }
+  },
+  "ai-automation": {
+    "hero": {
+      "local": "/assets/technology-photos/ai-automation-hero.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/readme-banner.jpg",
+      "title": "n8n-io/n8n (2376x594)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/ai-automation-overview.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png",
+      "title": "n8n-io/n8n (3025x1818)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/ai-automation-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/activepieces/activepieces/main/docs/resources/create-action.png",
+      "title": "activepieces/activepieces (1450x752)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/ai-automation-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/windmill-labs/windmill/main/imgs/windmill-banner.png",
+      "title": "windmill-labs/windmill (2560x1440)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/ai-automation-uc3.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/windmill-labs/windmill/main/imgs/windmill-editor.png",
+      "title": "windmill-labs/windmill (3360x2095)"
+    }
+  },
+  "ai-automation-agency": {
+    "hero": {
+      "local": "/assets/technology-photos/ai-automation-agency-hero.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-website/public/images/readme/github-cover-light.webp",
+      "title": "twentyhq/twenty (1600x598)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/ai-automation-agency-overview.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-website/public/images/readme/v2-build-apps-light.webp",
+      "title": "twentyhq/twenty (1600x1000)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/ai-automation-agency-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-website/public/images/readme/v2-version-control-light.webp",
+      "title": "twentyhq/twenty (1600x1000)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/ai-automation-agency-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-website/public/images/readme/v2-all-tools-light.webp",
+      "title": "twentyhq/twenty (1600x1000)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/ai-automation-agency-uc3.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-website/public/images/readme/v2-tools-light.webp",
+      "title": "twentyhq/twenty (1600x1000)"
+    }
+  },
+  "machine-learning-consulting": {
+    "hero": {
+      "local": "/assets/technology-photos/machine-learning-consulting-hero.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/mlflow/mlflow/refs/heads/master/assets/readme-tracing.png",
+      "title": "mlflow/mlflow (2000x1350)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/machine-learning-consulting-overview.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/mlflow/mlflow/refs/heads/master/assets/readme-llm-eval.png",
+      "title": "mlflow/mlflow (2033x1350)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/machine-learning-consulting-uc1.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/mlflow/mlflow/refs/heads/master/assets/readme-prompt.png",
+      "title": "mlflow/mlflow (2000x1250)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/machine-learning-consulting-uc2.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/mlflow/mlflow/refs/heads/master/assets/readme-gateway.png",
+      "title": "mlflow/mlflow (3452x1926)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/machine-learning-consulting-uc3.webp",
+      "sourceUrl": "https://raw.githubusercontent.com/streamlit/demos/main/bi-dashboard/preview.png?v=2",
+      "title": "streamlit/streamlit (1200x900)"
+    }
+  },
+  "ai-strategy-consulting": {
+    "hero": {
+      "local": "/assets/technology-photos/ai-strategy-consulting-hero.webp",
+      "sourceUrl": "https://cdn.metabase.com/docs/9575a7a28fca74225938b3ae42825aaddf75cc9682837d250e9c08268324c752/metabase-product-screenshot-updated.png",
+      "title": "metabase/metabase (2048x1392)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/ai-strategy-consulting-overview.webp",
+      "sourceUrl": "https://superset.apache.org/img/screenshots/gallery.jpg",
+      "title": "apache/superset (1038x718)"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/ai-strategy-consulting-uc1.webp",
+      "sourceUrl": "https://superset.apache.org/img/screenshots/dashboard.jpg",
+      "title": "apache/superset (1280x1113)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/ai-strategy-consulting-uc2.webp",
+      "sourceUrl": "https://superset.apache.org/img/screenshots/explore.jpg",
+      "title": "apache/superset (1280x1024)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/ai-strategy-consulting-uc3.webp",
+      "sourceUrl": "https://superset.apache.org/img/screenshots/sql_lab.jpg",
+      "title": "apache/superset (1280x1024)"
+    }
+  },
+  "sovereign-ai": {
+    "hero": {
+      "local": "/assets/technology-photos/sovereign-ai-hero.webp",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/139_Server_Room_01.jpg/1280px-139_Server_Room_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "File:139 Server Room 01.jpg (1280x960)"
+    },
+    "overview": {
+      "local": "/assets/technology-photos/sovereign-ai-overview.webp",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/A_Data-Driven_Journey_to_the_Center_of_the_Eath_-_49749926628.jpg/1280px-A_Data-Driven_Journey_to_the_Center_of_the_Eath_-_49749926628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "File:A Data-Driven Journey to the Center of the Eath - 49749926628.jpg"
+    },
+    "uc1": {
+      "local": "/assets/technology-photos/sovereign-ai-uc1.webp",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/3_intel_NUC_mini_pc_rack_mount_rack_shelf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "File:3 intel NUC mini pc rack mount rack shelf.jpg (923x645)"
+    },
+    "uc2": {
+      "local": "/assets/technology-photos/sovereign-ai-uc2.webp",
+      "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/312_Adelaide_Street_-_6th_floor_server_room_%285278379952%29.jpg/1280px-312_Adelaide_Street_-_6th_floor_server_room_%285278379952%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "title": "File:312 Adelaide Street - 6th floor server room (5278379952).jpg (1280x960)"
+    },
+    "uc3": {
+      "local": "/assets/technology-photos/sovereign-ai-uc3.webp",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/3PAR_SAN_in_the_server_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "title": "File:3PAR SAN in the server room.jpg (1280x851)"
+    }
+  }
+}

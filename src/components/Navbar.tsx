@@ -1,123 +1,115 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import {
+  Activity,
+  BarChart3,
+  Building2,
+  ChevronDown,
+  Cpu,
+  GraduationCap,
+  Layers,
+  Menu,
+  Play,
+  ShoppingBag,
+  Sprout,
+  Truck,
+  X,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { INDUSTRY_SOLUTIONS_LIST } from '../data/industrySolutions';
+import { SERVICE_CATEGORIES_GROUPED } from '../data/services';
+import { TECHNOLOGY_GROUPS } from '../data/technologies';
+import { navigateTo } from '../utils/navigation';
 import { Container } from './ui/Container';
 import { PrimaryButton } from './ui/Button';
-
-interface DropdownLink {
-  label: string;
-  description: string;
-  href: string;
-}
 
 interface NavItem {
   label: string;
   href: string;
   hasChevron: boolean;
-  dropdownItems?: DropdownLink[];
+  megaType?: 'services' | 'technologies' | 'industries';
 }
 
 const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', href: '/', hasChevron: false },
+  { label: 'Services', href: '/#core-services', hasChevron: true, megaType: 'services' },
   {
-    label: 'Who We Are',
-    href: '#who-we-are',
+    label: 'Technologies',
+    href: '/#ai-innovation',
     hasChevron: true,
-    dropdownItems: [
-      {
-        label: 'About Plivexa',
-        description: 'Engineering-driven technology partner for a smarter world.',
-        href: '#who-we-are',
-      },
-      {
-        label: 'Leadership & Culture',
-        description: 'Our global engineering teams and delivery standards.',
-        href: '#who-we-are',
-      },
-      {
-        label: 'Business Value',
-        description: 'How we align technology with measurable outcomes.',
-        href: '#business-value',
-      },
-    ],
-  },
-  {
-    label: 'Featured Services',
-    href: '#what-we-do',
-    hasChevron: true,
-    dropdownItems: [
-      {
-        label: 'Custom Software Engineering',
-        description: 'Scalable SaaS platforms, web & mobile applications.',
-        href: '#what-we-do',
-      },
-      {
-        label: 'AI & Intelligent Automation',
-        description: 'Generative AI, autonomous agents & ML systems.',
-        href: '#ai-innovation',
-      },
-      {
-        label: 'Cloud & Architecture',
-        description: 'Resilient cloud-native infrastructure & modernization.',
-        href: '#what-we-do',
-      },
-    ],
-  },
-  {
-    label: 'Expertise',
-    href: '#ai-innovation',
-    hasChevron: true,
-    dropdownItems: [
-      {
-        label: 'Generative AI & LLMs',
-        description: 'Enterprise-grade AI copilots and RAG pipelines.',
-        href: '#ai-innovation',
-      },
-      {
-        label: 'Data Engineering',
-        description: 'Real-time data platforms and analytics architectures.',
-        href: '#ai-innovation',
-      },
-      {
-        label: 'DevOps & Security',
-        description: 'Automated CI/CD, observability, and zero-trust security.',
-        href: '#what-we-do',
-      },
-    ],
+    megaType: 'technologies',
   },
   {
     label: 'Industries',
-    href: '#business-value',
+    href: '/#industries',
     hasChevron: true,
-    dropdownItems: [
-      {
-        label: 'FinTech & Financial Services',
-        description: 'High-throughput, compliant digital banking & payments.',
-        href: '#business-value',
-      },
-      {
-        label: 'Healthcare & Life Sciences',
-        description: 'AI-assisted diagnostics and interoperable health platforms.',
-        href: '#business-value',
-      },
-      {
-        label: 'Enterprise SaaS & Retail',
-        description: 'Intelligent commerce and multi-tenant B2B platforms.',
-        href: '#business-value',
-      },
-    ],
+    megaType: 'industries',
   },
-  { label: 'Case Studies', href: '#case-studies', hasChevron: false },
-  { label: 'Blog', href: '#blog', hasChevron: false },
-  { label: 'Contact', href: '#contact', hasChevron: false },
+  { label: 'Case Studies', href: '/#projects', hasChevron: false },
+  { label: 'About', href: '/about', hasChevron: false },
+  { label: 'Contact Us', href: '/#contact', hasChevron: false },
 ];
+
+function getIndustryNavIcon(slug: string) {
+  const cls = 'w-4 h-4 text-[#E32636] shrink-0';
+  switch (slug) {
+    case 'technology-it':
+      return <Cpu className={cls} aria-hidden="true" />;
+    case 'healthcare-pharmaceuticals':
+      return <Activity className={cls} aria-hidden="true" />;
+    case 'banking-financial-services':
+      return <BarChart3 className={cls} aria-hidden="true" />;
+    case 'manufacturing-automotive':
+      return <Layers className={cls} aria-hidden="true" />;
+    case 'consumer-brands-retail':
+      return <ShoppingBag className={cls} aria-hidden="true" />;
+    case 'real-estate-infrastructure':
+      return <Building2 className={cls} aria-hidden="true" />;
+    case 'education-edtech':
+      return <GraduationCap className={cls} aria-hidden="true" />;
+    case 'entertainment-sports':
+      return <Play className={cls} aria-hidden="true" />;
+    case 'logistics-supply-chain':
+      return <Truck className={cls} aria-hidden="true" />;
+    case 'agriculture-agritech':
+      return <Sprout className={cls} aria-hidden="true" />;
+    default:
+      return <Cpu className={cls} aria-hidden="true" />;
+  }
+}
 
 export function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+  const closeTimeoutRef = useRef<number | null>(null);
 
-  // Close desktop dropdown on outside click or Escape key
+  const openMenu = (label: string) => {
+    if (closeTimeoutRef.current !== null) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setOpenDropdown(label);
+  };
+
+  const scheduleCloseMenu = () => {
+    if (closeTimeoutRef.current !== null) {
+      window.clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setOpenDropdown(null);
+      closeTimeoutRef.current = null;
+    }, 160);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
@@ -140,7 +132,6 @@ export function Navbar() {
     };
   }, []);
 
-  // Prevent background scroll when mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -157,6 +148,18 @@ export function Navbar() {
     setMobileMenuOpen(false);
   };
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (href.startsWith('/')) {
+      e.preventDefault();
+      navigateTo(href);
+    }
+    handleLinkClick();
+  };
+
   return (
     <header
       ref={navRef}
@@ -165,9 +168,8 @@ export function Navbar() {
       <Container className="h-[72px] lg:h-[80px] flex items-center justify-between gap-4">
         {/* Left: Plivexa Technologies Official Logo */}
         <a
-          href="/#top"
+          href="https://plivexatechnologies.site"
           aria-label="Plivexa Technologies Home"
-          onClick={handleLinkClick}
           className="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px] py-1"
         >
           <img
@@ -185,13 +187,13 @@ export function Navbar() {
           {NAV_ITEMS.map((item) => {
             const isOpen = openDropdown === item.label;
 
-            if (item.hasChevron && item.dropdownItems) {
+            if (item.hasChevron && item.megaType) {
               return (
                 <div
                   key={item.label}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  onMouseEnter={() => openMenu(item.label)}
+                  onMouseLeave={scheduleCloseMenu}
                 >
                   <button
                     type="button"
@@ -219,24 +221,110 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.18, ease: 'easeOut' }}
-                        className="absolute left-0 top-full pt-1.5 w-[310px] z-50"
+                        onMouseEnter={() => openMenu(item.label)}
+                        onMouseLeave={scheduleCloseMenu}
+                        className={`fixed left-1/2 -translate-x-1/2 top-[60px] pt-5 z-50 ${
+                          item.megaType === 'services'
+                            ? 'w-[min(94vw,1120px)]'
+                            : item.megaType === 'industries'
+                            ? 'w-[min(94vw,980px)]'
+                            : 'w-[min(92vw,840px)]'
+                        }`}
                       >
-                        <div className="bg-white rounded-[2px] border border-[#E5E5E5] shadow-[0_10px_28px_rgba(23,23,23,0.08)] p-2">
-                          {item.dropdownItems.map((subItem) => (
-                            <a
-                              key={subItem.label}
-                              href={subItem.href}
-                              onClick={handleLinkClick}
-                              className="block rounded-[2px] px-3.5 py-2.5 hover:bg-[#F7F7F7] transition-colors group"
-                            >
-                              <div className="text-[14px] font-semibold text-[#171717] group-hover:text-[#E32636] transition-colors">
-                                {subItem.label}
+                        <div className="bg-white rounded-[10px] border border-[#E5E5E5] shadow-[0_18px_48px_rgba(23,23,23,0.12)] p-6">
+                          {item.megaType === 'services' && (
+                            <div className="grid grid-cols-4 gap-6">
+                              {SERVICE_CATEGORIES_GROUPED.map((group) => (
+                                <div key={group.categoryId}>
+                                  <p className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#E32636] pb-2 mb-2.5 border-b border-[#E5E5E5]">
+                                    {group.categoryName}
+                                  </p>
+                                  <ul className="space-y-1">
+                                    {group.services.map((srv) => {
+                                      const href = `/services/${srv.slug}`;
+                                      return (
+                                        <li key={srv.slug}>
+                                          <a
+                                            href={href}
+                                            onClick={(e) => handleNavClick(e, href)}
+                                            className="block py-1.5 px-2 -mx-2 rounded-[4px] text-[13.5px] font-medium text-[#171717] hover:text-[#E32636] hover:bg-[#F7F7F7] transition-colors"
+                                          >
+                                            {srv.name}
+                                          </a>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {item.megaType === 'technologies' && (
+                            <div className="grid grid-cols-2 gap-8">
+                              {TECHNOLOGY_GROUPS.map((group) => (
+                                <div key={group.id}>
+                                  <p className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#E32636] pb-2 mb-3 border-b border-[#E5E5E5]">
+                                    {group.label}
+                                  </p>
+                                  <ul className="space-y-1.5">
+                                    {group.items.map((tech) => {
+                                      const href = `/technologies/${tech.slug}`;
+                                      return (
+                                        <li key={tech.slug}>
+                                          <a
+                                            href={href}
+                                            onClick={(e) => handleNavClick(e, href)}
+                                            className="block rounded-[6px] px-3 py-2 hover:bg-[#F7F7F7] transition-colors group"
+                                          >
+                                            <div className="text-[14px] font-semibold text-[#171717] group-hover:text-[#E32636] transition-colors">
+                                              {tech.name}
+                                            </div>
+                                            <div className="text-[12.5px] text-[#666666] mt-0.5 leading-snug">
+                                              {tech.shortDescription}
+                                            </div>
+                                          </a>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {item.megaType === 'industries' && (
+                            <div>
+                              <p className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-[#E32636] pb-2 mb-3 border-b border-[#E5E5E5]">
+                                Industry Solutions
+                              </p>
+                              <div className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                                {INDUSTRY_SOLUTIONS_LIST.map((ind) => {
+                                  const href = `/industries/${ind.slug}`;
+                                  return (
+                                    <a
+                                      key={ind.slug}
+                                      href={href}
+                                      onClick={(e) => handleNavClick(e, href)}
+                                      className="flex items-start gap-3 rounded-[6px] px-3 py-2.5 hover:bg-[#F7F7F7] transition-colors group"
+                                    >
+                                      <span className="mt-0.5 inline-flex items-center justify-center w-8 h-8 rounded-[6px] bg-[#E32636]/[0.08] shrink-0">
+                                        {getIndustryNavIcon(ind.slug)}
+                                      </span>
+                                      <div>
+                                        <div className="text-[14px] font-semibold text-[#171717] group-hover:text-[#E32636] transition-colors">
+                                          {ind.name}
+                                        </div>
+                                        <div className="text-[12px] text-[#666666] mt-0.5 leading-snug line-clamp-1">
+                                          {ind.hero.description}
+                                        </div>
+                                      </div>
+                                    </a>
+                                  );
+                                })}
                               </div>
-                              <div className="text-[12.5px] text-[#666666] mt-0.5 leading-snug">
-                                {subItem.description}
-                              </div>
-                            </a>
-                          ))}
+                            </div>
+                          )}
                         </div>
                       </motion.div>
                     )}
@@ -249,7 +337,7 @@ export function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
-                onClick={handleLinkClick}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className="inline-flex items-center whitespace-nowrap text-[15px] xl:text-[16px] font-medium text-[#171717] hover:text-[#E32636] transition-colors duration-200 py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E32636] rounded-[2px]"
               >
                 {item.label}
@@ -261,8 +349,8 @@ export function Navbar() {
         {/* Right: Prominent Red Enquire Now CTA */}
         <div className="hidden lg:flex items-center shrink-0">
           <PrimaryButton
-            href="#contact"
-            onClick={handleLinkClick}
+            href="/#contact"
+            onClick={(e) => handleNavClick(e as unknown as React.MouseEvent<HTMLAnchorElement>, '/#contact')}
             className="h-[44px] px-6 text-[15px] whitespace-nowrap"
           >
             Enquire Now
@@ -298,7 +386,7 @@ export function Navbar() {
               {NAV_ITEMS.map((item) => {
                 const isExpanded = mobileExpanded === item.label;
 
-                if (item.hasChevron && item.dropdownItems) {
+                if (item.hasChevron && item.megaType) {
                   return (
                     <div key={item.label} className="border-b border-[#E5E5E5] last:border-none">
                       <button
@@ -322,23 +410,67 @@ export function Navbar() {
                             animate={{ opacity: 1, height: 'auto' }}
                             exit={{ opacity: 0, height: 0 }}
                             transition={{ duration: 0.2 }}
-                            className="overflow-hidden pl-4 pb-3 flex flex-col gap-1"
+                            className="overflow-hidden pl-3 pb-3 flex flex-col gap-1"
                           >
-                            {item.dropdownItems.map((subItem) => (
-                              <a
-                                key={subItem.label}
-                                href={subItem.href}
-                                onClick={handleLinkClick}
-                                className="block py-2 px-3 rounded-[2px] hover:bg-[#F7F7F7] transition-colors"
-                              >
-                                <div className="text-[14.5px] font-medium text-[#171717]">
-                                  {subItem.label}
+                            {item.megaType === 'services' &&
+                              SERVICE_CATEGORIES_GROUPED.map((group) => (
+                                <div key={group.categoryId} className="py-2">
+                                  <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#E32636] mb-1.5 px-2">
+                                    {group.categoryName}
+                                  </p>
+                                  {group.services.map((srv) => {
+                                    const href = `/services/${srv.slug}`;
+                                    return (
+                                      <a
+                                        key={srv.slug}
+                                        href={href}
+                                        onClick={(e) => handleNavClick(e, href)}
+                                        className="block py-1.5 px-2 rounded-[2px] text-[14px] font-medium text-[#171717] hover:text-[#E32636] hover:bg-[#F7F7F7] transition-colors"
+                                      >
+                                        {srv.name}
+                                      </a>
+                                    );
+                                  })}
                                 </div>
-                                <div className="text-[12.5px] text-[#666666]">
-                                  {subItem.description}
+                              ))}
+
+                            {item.megaType === 'technologies' &&
+                              TECHNOLOGY_GROUPS.map((group) => (
+                                <div key={group.id} className="py-2">
+                                  <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#E32636] mb-1.5 px-2">
+                                    {group.label}
+                                  </p>
+                                  {group.items.map((tech) => {
+                                    const href = `/technologies/${tech.slug}`;
+                                    return (
+                                      <a
+                                        key={tech.slug}
+                                        href={href}
+                                        onClick={(e) => handleNavClick(e, href)}
+                                        className="block py-1.5 px-2 rounded-[2px] text-[14px] font-medium text-[#171717] hover:text-[#E32636] hover:bg-[#F7F7F7] transition-colors"
+                                      >
+                                        {tech.name}
+                                      </a>
+                                    );
+                                  })}
                                 </div>
-                              </a>
-                            ))}
+                              ))}
+
+                            {item.megaType === 'industries' &&
+                              INDUSTRY_SOLUTIONS_LIST.map((ind) => {
+                                const href = `/industries/${ind.slug}`;
+                                return (
+                                  <a
+                                    key={ind.slug}
+                                    href={href}
+                                    onClick={(e) => handleNavClick(e, href)}
+                                    className="flex items-center gap-2.5 py-2 px-2 rounded-[4px] text-[14px] font-medium text-[#171717] hover:text-[#E32636] hover:bg-[#F7F7F7] transition-colors"
+                                  >
+                                    {getIndustryNavIcon(ind.slug)}
+                                    <span>{ind.name}</span>
+                                  </a>
+                                );
+                              })}
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -350,7 +482,7 @@ export function Navbar() {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={handleLinkClick}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className="flex items-center justify-between py-3.5 px-2 text-[16px] font-semibold text-[#171717] hover:text-[#E32636] border-b border-[#E5E5E5] transition-colors"
                   >
                     <span>{item.label}</span>
@@ -360,8 +492,8 @@ export function Navbar() {
 
               <div className="pt-5 mt-2">
                 <a
-                  href="#contact"
-                  onClick={handleLinkClick}
+                  href="/#contact"
+                  onClick={(e) => handleNavClick(e, '/#contact')}
                   className="flex items-center justify-center w-full h-[48px] rounded-[8px] bg-[#E32636] hover:bg-[#C8192E] text-white text-[15px] font-semibold transition-colors cursor-pointer"
                 >
                   Enquire Now

@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { INDUSTRIES } from '../data/industries';
+import { navigateTo } from '../utils/navigation';
 import { Container } from './ui/Container';
+
+const INDUSTRY_ROUTE_MAP: Record<string, string> = {
+  education: '/industries/education-edtech',
+  'real-estate': '/industries/real-estate-infrastructure',
+  'finance-fintech': '/industries/banking-financial-services',
+  healthcare: '/industries/healthcare-pharmaceuticals',
+  'logistics-transportation': '/industries/logistics-supply-chain',
+  manufacturing: '/industries/manufacturing-automotive',
+  'retail-ecommerce': '/industries/consumer-brands-retail',
+};
 
 export function IndustriesSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -140,33 +151,41 @@ export function IndustriesSection() {
             isDragging ? 'cursor-grabbing select-none' : 'cursor-grab'
           }`}
         >
-          {INDUSTRIES.map((industry) => (
-            <article
-              key={industry.id}
-              className="group snap-start shrink-0 w-full md:w-[calc(50%-10px)] lg:w-[calc(33.3333%-13.333px)] xl:w-[calc(25%-15px)] bg-white border border-[#E5E5E5] rounded-[8px] p-4 flex flex-col transition-colors duration-200 hover:border-[#CCCCCC]"
-            >
-              {/* 1:1 Industry Photograph */}
-              <div className="relative aspect-square w-full rounded-[6px] overflow-hidden bg-[#F7F7F7]">
-                <img
-                  src={industry.image}
-                  alt={industry.imageAlt}
-                  loading="lazy"
-                  draggable={false}
-                  className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
-                />
-              </div>
+          {INDUSTRIES.map((industry) => {
+            const targetRoute = INDUSTRY_ROUTE_MAP[industry.id];
+            return (
+              <article
+                key={industry.id}
+                onClick={
+                  targetRoute ? () => navigateTo(targetRoute) : undefined
+                }
+                className={`group snap-start shrink-0 w-full md:w-[calc(50%-10px)] lg:w-[calc(33.3333%-13.333px)] xl:w-[calc(25%-15px)] bg-white border border-[#E5E5E5] rounded-[8px] p-4 flex flex-col transition-colors duration-200 hover:border-[#CCCCCC] ${
+                  targetRoute ? 'cursor-pointer' : ''
+                }`}
+              >
+                {/* 1:1 Industry Photograph */}
+                <div className="relative aspect-square w-full rounded-[6px] overflow-hidden bg-[#F7F7F7]">
+                  <img
+                    src={industry.image}
+                    alt={industry.imageAlt}
+                    loading="lazy"
+                    draggable={false}
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  />
+                </div>
 
-              {/* Heading & Description */}
-              <div className="pt-4 pb-2 px-0.5 flex-1 flex flex-col">
-                <h3 className="text-[18px] font-semibold leading-[1.4] text-[#171717]">
-                  {industry.title}
-                </h3>
-                <p className="mt-1.5 text-[14px] leading-[1.5] text-[#666666]">
-                  {industry.description}
-                </p>
-              </div>
-            </article>
-          ))}
+                {/* Heading & Description */}
+                <div className="pt-4 pb-2 px-0.5 flex-1 flex flex-col">
+                  <h3 className="text-[18px] font-semibold leading-[1.4] text-[#171717]">
+                    {industry.title}
+                  </h3>
+                  <p className="mt-1.5 text-[14px] leading-[1.5] text-[#666666]">
+                    {industry.description}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         {/* Bottom Progress Indicator + Circular Navigation Controls */}

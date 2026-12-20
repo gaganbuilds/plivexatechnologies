@@ -151,36 +151,43 @@ export function ProjectInquirySection() {
     if (isSubmitting) return;
     if (!validateForm()) return;
 
-    const endpoint = import.meta.env.VITE_INQUIRY_API_URL as string | undefined;
-
-    if (!endpoint) {
-      setSubmitStatus('no-backend');
-      return;
-    }
-
     setIsSubmitting(true);
     setSubmitStatus('idle');
     setFormError('');
 
     try {
-      const payload = new FormData();
-      payload.append('category', selectedCategory);
-      payload.append('fullName', fullName.trim());
-      payload.append('companyName', companyName.trim());
-      payload.append('businessEmail', businessEmail.trim());
-      payload.append('phoneNumber', phoneNumber.trim());
-      payload.append('description', description.trim());
-      for (const file of files) {
-        payload.append('attachments', file);
-      }
-
-      const res = await fetch(endpoint, {
+      const res = await fetch('/api/enquiries/contact', {
         method: 'POST',
-        body: payload,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: fullName.trim(),
+          email: businessEmail.trim(),
+          phoneNumber: phoneNumber.trim(),
+          companyName: companyName.trim(),
+          subject: selectedCategory || 'Homepage Contact Inquiry',
+          message: description.trim(),
+          sourcePage:
+            typeof window !== 'undefined' ? window.location.pathname : '/',
+        }),
       });
 
       if (!res.ok) {
         throw new Error(`Request failed with status ${res.status}`);
+      }
+
+      const emailEndpoint = import.meta.env.VITE_INQUIRY_API_URL as string | undefined;
+      if (emailEndpoint) {
+        const payload = new FormData();
+        payload.append('category', selectedCategory);
+        payload.append('fullName', fullName.trim());
+        payload.append('companyName', companyName.trim());
+        payload.append('businessEmail', businessEmail.trim());
+        payload.append('phoneNumber', phoneNumber.trim());
+        payload.append('description', description.trim());
+        for (const file of files) {
+          payload.append('attachments', file);
+        }
+        fetch(emailEndpoint, { method: 'POST', body: payload }).catch(() => {});
       }
 
       setSubmitStatus('success');
@@ -203,9 +210,9 @@ export function ProjectInquirySection() {
 
   return (
     <section
-      id="project-inquiry"
+      id="contact"
       aria-labelledby="project-inquiry-heading"
-      className="w-full bg-white py-12 md:py-16 lg:py-20 border-t border-[#E5E5E5]"
+      className="w-full bg-white py-12 md:py-16 lg:py-20 border-t border-[#E5E5E5] scroll-mt-[80px]"
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

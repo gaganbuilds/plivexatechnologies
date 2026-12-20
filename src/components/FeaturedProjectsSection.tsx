@@ -97,9 +97,9 @@ export function FeaturedProjectsSection() {
 
   return (
     <section
-      id="portfolio"
+      id="projects"
       aria-labelledby="featured-projects-heading"
-      className="w-full bg-white py-12 md:py-16 lg:py-20 border-b border-[#E5E5E5] overflow-hidden"
+      className="w-full bg-white py-12 md:py-16 lg:py-20 border-b border-[#E5E5E5] overflow-hidden scroll-mt-[80px]"
     >
       {/* Top Header Row */}
       <Container>
