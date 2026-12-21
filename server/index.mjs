@@ -162,6 +162,7 @@ async function authenticateAdmin(req, res, next) {
     if (['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) {
       const csrfHeader = req.get('x-csrf-token') || '';
       if (!csrfHeader || csrfHeader !== session.csrf_token) {
+        console.warn(`[auth] CSRF validation failed for admin user #${session.id} on ${req.method} ${req.path}`);
         return res.status(403).json({ error: 'Invalid CSRF token.' });
       }
     }
@@ -427,7 +428,20 @@ app.post('/api/admin/login', loginLimiter, async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required.' });
     }
 
-    const db = await getDb();
+    let db;
+    try {
+      db = await getDb();
+    } catch (dbErr) {
+      console.error('[auth] Database initialization failed during login:', dbErr?.message || dbErr);
+      return res.status(503).json({ error: 'Authentication service is temporarily unavailable.' });
+    }
+
+    const adminCount = queryOne(db, 'SELECT COUNT(*) AS cnt FROM admin_users');
+    if (!adminCount || Number(adminCount.cnt) === 0) {
+      console.error('[auth] Login attempted but no admin_users exist. Configure ADMIN_EMAIL and ADMIN_PASSWORD or run seed:admin.');
+      return res.status(503).json({ error: 'Admin account is not configured on the server.' });
+    }
+
     const user = queryOne(
       db,
       'SELECT id, name, email, password_hash, role, is_active FROM admin_users WHERE email = ?',
@@ -435,11 +449,13 @@ app.post('/api/admin/login', loginLimiter, async (req, res) => {
     );
 
     if (!user || !user.is_active) {
+      console.warn(`[auth] Admin account not found or inactive for ${email}`);
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
 
     const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) {
+      console.warn(`[auth] Password verification failed for ${email}`);
       logActivity(db, null, 'admin_login_failed', 'admin_user', Number(user.id), `Failed login for ${email}`, getClientIp(req));
       return res.status(401).json({ error: 'Invalid email or password.' });
     }
@@ -450,27 +466,33 @@ app.post('/api/admin/login', loginLimiter, async (req, res) => {
       Date.now() + SESSION_TTL_HOURS * 60 * 60 * 1000
     ).toISOString();
 
-    execute(
-      db,
-      `INSERT INTO admin_sessions (user_id, token_hash, csrf_token, expires_at, ip_address, user_agent, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        user.id,
-        hashToken(rawToken),
-        csrfToken,
-        expiresAt,
-        getClientIp(req),
-        cleanStr(req.get('user-agent') || '', 300),
-        new Date().toISOString(),
-      ]
-    );
+    try {
+      execute(
+        db,
+        `INSERT INTO admin_sessions (user_id, token_hash, csrf_token, expires_at, ip_address, user_agent, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+          user.id,
+          hashToken(rawToken),
+          csrfToken,
+          expiresAt,
+          getClientIp(req),
+          cleanStr(req.get('user-agent') || '', 300),
+          new Date().toISOString(),
+        ]
+      );
+    } catch (sessErr) {
+      console.error('[auth] Session creation failed:', sessErr?.message || sessErr);
+      return res.status(500).json({ error: 'Could not create admin session.' });
+    }
 
     logActivity(db, { id: Number(user.id), name: user.name }, 'admin_login_success', 'admin_user', Number(user.id), 'Signed in', getClientIp(req));
 
+    const isHttps = IS_PROD || req.secure || req.get('x-forwarded-proto') === 'https';
     res.cookie(SESSION_COOKIE, rawToken, {
       httpOnly: true,
       sameSite: 'lax',
-      secure: IS_PROD,
+      secure: isHttps,
       maxAge: SESSION_TTL_HOURS * 60 * 60 * 1000,
       path: '/',
     });

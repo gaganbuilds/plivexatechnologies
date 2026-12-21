@@ -1,9 +1,11 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
 import initSqlJs from 'sql.js';
 
+const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const DATA_DIR =
   process.env.PLIVEXA_DATA_DIR ||
@@ -20,7 +22,16 @@ let dbInstance = null;
 
 export async function getDb() {
   if (dbInstance) return dbInstance;
-  const SQL = await initSqlJs();
+  let SQL;
+  try {
+    const wasmPath = require.resolve('sql.js/dist/sql-wasm.wasm');
+    SQL = await initSqlJs({
+      locateFile: () => wasmPath,
+    });
+  } catch (err) {
+    console.error('[db] Failed to initialize sql.js WASM:', err?.message || err);
+    throw err;
+  }
   if (fs.existsSync(DB_PATH)) {
     const fileBuffer = fs.readFileSync(DB_PATH);
     dbInstance = new SQL.Database(fileBuffer);
@@ -502,7 +513,14 @@ async function seedEnvAdminIfEmpty(db) {
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || '';
   const name = (process.env.ADMIN_NAME || 'Plivexa Super Admin').trim();
-  if (!email || password.length < 10) return;
+  if (!email || !password) {
+    console.warn('[db] No admin_users exist and ADMIN_EMAIL or ADMIN_PASSWORD is not configured.');
+    return;
+  }
+  if (password.length < 10) {
+    console.warn('[db] ADMIN_PASSWORD must be at least 10 characters to auto-seed super_admin.');
+    return;
+  }
 
   const hash = await bcrypt.hash(password, 12);
   const now = new Date().toISOString();
@@ -512,4 +530,5 @@ async function seedEnvAdminIfEmpty(db) {
      VALUES (?, ?, ?, 'super_admin', 1, ?, ?)`,
     [name, email, hash, now, now]
   );
+  console.log(`[db] Auto-seeded initial super_admin account for ${email}`);
 }
