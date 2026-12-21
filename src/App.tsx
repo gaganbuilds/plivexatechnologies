@@ -59,7 +59,7 @@ export function App() {
     };
   }, []);
 
-  if (pathname.startsWith('/admin')) {
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return (
       <MotionConfig reducedMotion="user">
         <AdminRouter pathname={pathname} />

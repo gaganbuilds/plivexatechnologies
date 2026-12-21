@@ -1399,15 +1399,19 @@ app.post('/api/admin/backup', authenticateAdmin, requireRole('super_admin'), asy
   res.json({ ok: true, file: path.basename(backupPath || '') });
 });
 
-// Production static serving
-if (fs.existsSync(DIST_DIR)) {
+// Production static serving (local standalone server; on Vercel static files are served by CDN)
+if (!process.env.VERCEL && fs.existsSync(DIST_DIR)) {
   app.use(express.static(DIST_DIR));
   app.get(/^\/(?!api\/).*/, (_req, res) => {
     res.sendFile(path.join(DIST_DIR, 'index.html'));
   });
 }
 
-await getDb();
-app.listen(PORT, () => {
-  console.log(`Plivexa CRM server running on http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  await getDb();
+  app.listen(PORT, () => {
+    console.log(`Plivexa CRM server running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;

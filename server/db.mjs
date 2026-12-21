@@ -1,10 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import bcrypt from 'bcryptjs';
 import initSqlJs from 'sql.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const DATA_DIR = path.join(__dirname, 'data');
+export const DATA_DIR =
+  process.env.PLIVEXA_DATA_DIR ||
+  (process.env.VERCEL ? '/tmp/plivexa-data' : path.join(__dirname, 'data'));
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 export const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
 export const DB_PATH = path.join(DATA_DIR, 'plivexa.db');
@@ -27,6 +30,7 @@ export async function getDb() {
   dbInstance.run('PRAGMA foreign_keys = ON;');
   runMigrations(dbInstance);
   seedDefaults(dbInstance);
+  await seedEnvAdminIfEmpty(dbInstance);
   persistDb();
   return dbInstance;
 }
@@ -489,4 +493,23 @@ function seedDefaults(db) {
       );
     }
   }
+}
+
+async function seedEnvAdminIfEmpty(db) {
+  const countRow = queryOne(db, 'SELECT COUNT(*) AS cnt FROM admin_users');
+  if (countRow && Number(countRow.cnt) > 0) return;
+
+  const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD || '';
+  const name = (process.env.ADMIN_NAME || 'Plivexa Super Admin').trim();
+  if (!email || password.length < 10) return;
+
+  const hash = await bcrypt.hash(password, 12);
+  const now = new Date().toISOString();
+  execute(
+    db,
+    `INSERT INTO admin_users (name, email, password_hash, role, is_active, created_at, updated_at)
+     VALUES (?, ?, ?, 'super_admin', 1, ?, ?)`,
+    [name, email, hash, now, now]
+  );
 }

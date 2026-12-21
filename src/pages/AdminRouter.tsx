@@ -19,6 +19,7 @@ interface AdminRouterProps {
 }
 
 export function AdminRouter({ pathname }: AdminRouterProps) {
+  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
   const [user, setUser] = useState<AdminUser | null>(null);
   const [checked, setChecked] = useState(false);
 
@@ -30,15 +31,18 @@ export function AdminRouter({ pathname }: AdminRouterProps) {
         const data = await res.json();
         setCsrfToken(data.csrfToken || '');
         setUser(data.user);
+        if (normalizedPath === '/admin') {
+          navigateTo('/admin/dashboard');
+        }
       })
       .catch(() => {
         setUser(null);
-        if (pathname !== '/admin/login') {
+        if (normalizedPath !== '/admin/login') {
           navigateTo('/admin/login');
         }
       })
       .finally(() => setChecked(true));
-  }, [pathname]);
+  }, [normalizedPath]);
 
   if (!checked) {
     return (
@@ -48,7 +52,7 @@ export function AdminRouter({ pathname }: AdminRouterProps) {
     );
   }
 
-  if (!user || pathname === '/admin/login') {
+  if (!user || normalizedPath === '/admin/login') {
     return <AdminLoginPage onSuccess={(u) => setUser(u)} />;
   }
 
@@ -61,14 +65,14 @@ export function AdminRouter({ pathname }: AdminRouterProps) {
 
   let view = <AdminDashboardView />;
 
-  if (pathname === '/admin/enquiries') {
+  if (normalizedPath === '/admin/enquiries') {
     view = <AdminEnquiriesView defaultType="all" />;
-  } else if (pathname === '/admin/enquiries/contact') {
+  } else if (normalizedPath === '/admin/enquiries/contact') {
     view = <AdminEnquiriesView defaultType="contact" />;
-  } else if (pathname === '/admin/enquiries/project') {
+  } else if (normalizedPath === '/admin/enquiries/project') {
     view = <AdminEnquiriesView defaultType="project" />;
-  } else if (pathname.startsWith('/admin/enquiries/')) {
-    const id = pathname.slice('/admin/enquiries/'.length).replace(/\/+$/, '');
+  } else if (normalizedPath.startsWith('/admin/enquiries/')) {
+    const id = normalizedPath.slice('/admin/enquiries/'.length).replace(/\/+$/, '');
     const params = new URLSearchParams(
       typeof window !== 'undefined' ? window.location.search : ''
     );
@@ -80,20 +84,20 @@ export function AdminRouter({ pathname }: AdminRouterProps) {
         currentUser={user}
       />
     );
-  } else if (pathname === '/admin/follow-ups') {
+  } else if (normalizedPath === '/admin/follow-ups') {
     view = <AdminFollowUpsView />;
-  } else if (pathname === '/admin/clients') {
+  } else if (normalizedPath === '/admin/clients') {
     view = <AdminClientsView />;
-  } else if (pathname === '/admin/content') {
+  } else if (normalizedPath === '/admin/content') {
     view = <AdminContentView />;
-  } else if (pathname === '/admin/activity-logs') {
+  } else if (normalizedPath === '/admin/activity-logs') {
     view = <AdminActivityLogsView />;
-  } else if (pathname === '/admin/settings') {
+  } else if (normalizedPath === '/admin/settings') {
     view = <AdminSettingsView currentUser={user} />;
   }
 
   return (
-    <AdminLayout user={user} pathname={pathname} onLogout={handleLogout}>
+    <AdminLayout user={user} pathname={normalizedPath} onLogout={handleLogout}>
       {view}
     </AdminLayout>
   );
